@@ -393,14 +393,14 @@ test("slash palette supports keyboard arguments and compact scrolling without se
   const pickedChip = page.getByRole("button", { name: /^Edit (command|skill) / });
   if (await pickedChip.count()) await pickedChip.click();
   await expect(composer).toBeFocused();
-  await composer.fill("/heartbeat st");
+  await composer.fill("/autoprune st");
   await expect(menu.getByRole("option").first()).toBeVisible();
-  // The native registry infers mixed mode from heartbeat's <prompt> hint:
-  // Tab selects its suggestion; implicit Enter preserves the typed argument.
+  // The native registry offers finite /autoprune arguments:
+  // Tab selects the finite suggestion.
   await composer.press("Tab");
   await expect(composer).toHaveValue("");
   await expect(composer).toBeFocused();
-  await page.getByRole("button", { name: "Edit command /heartbeat status", exact: true }).click();
+  await page.getByRole("button", { name: "Edit command /autoprune status", exact: true }).click();
   await composer.fill("/stat");
   await expect(menu.getByRole("option").first()).toBeVisible();
   await composer.press("Escape");
@@ -419,10 +419,10 @@ test("slash command selection advances to arguments and preserves prose submissi
   const composer = page.getByRole("textbox", { name: "Message Hermes" });
   const menu = page.getByRole("listbox", { name: "Slash commands" });
   const send = page.getByRole("button", { name: "Send message", exact: true });
-  await composer.fill("/heart");
-  await expect(menu.getByRole("option").filter({ hasText: "/heartbeat" }).first()).toBeVisible();
+  await composer.fill("/auto");
+  await expect(menu.getByRole("option").filter({ hasText: "/autoprune" }).first()).toBeVisible();
   await composer.press("Tab");
-  await expect(composer).toHaveValue("/heartbeat ");
+  await expect(composer).toHaveValue("/autoprune ");
   const status = menu.getByRole("option").filter({ hasText: /^status/ });
   await expect(status).toBeVisible();
   await page.screenshot({ path: info.outputPath("slash-argument-step.png") });
@@ -430,7 +430,7 @@ test("slash command selection advances to arguments and preserves prose submissi
   else await status.click();
   await expect(composer).toHaveValue("");
   const directive = page.getByRole("button", {
-    name: "Edit command /heartbeat status",
+    name: "Edit command /autoprune status",
     exact: true,
   });
   await expect(directive).toBeVisible();
@@ -456,7 +456,7 @@ test("slash command selection advances to arguments and preserves prose submissi
     await directive.focus();
     await directive.press("Enter");
   }
-  await expect(composer).toHaveValue("/heartbeat status 😀 use /work draft\nkeep this suffix");
+  await expect(composer).toHaveValue("/autoprune status 😀 use /work draft\nkeep this suffix");
   await expect(directive).toHaveCount(0);
   await expect(composer).toBeFocused();
   expect(

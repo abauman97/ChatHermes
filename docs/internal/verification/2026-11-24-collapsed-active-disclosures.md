@@ -1,5 +1,8 @@
 # Collapsed active disclosures verification — 2026-11-24
 
+> Pin references were updated during the December 4 compatibility update. The
+> historical command results below do not verify the newly referenced release.
+
 Changed `ActivityRow`'s default expansion fallback from active state to false.
 Manual intent, native details/summary semantics, active status, timing, preview
 following and keyed row instances remain in place. Updated component/browser
@@ -15,7 +18,7 @@ Commands ran from the isolated `ChatHermes-collapse-disclosures` worktree.
 | `npm ci`                                                                                                                                                                  | Exit 0; locked dependencies installed. npm reported 13 audit findings (10 moderate, 3 high); dependency versions were not changed. |
 | `uv sync --locked`                                                                                                                                                        | Exit 0; repository environment prepared with Python 3.14.4.                                                                        |
 | `git clone --no-checkout https://github.com/NousResearch/hermes-agent.git .hermes-source`                                                                                 | Exit 0; ignored local source prepared.                                                                                             |
-| `git -C .hermes-source checkout --detach caafe5389ae585ef77387a962aee05b1bcf17029`                                                                                        | Exit 0; reviewed source pin.                                                                                                       |
+| `git -C .hermes-source checkout --detach a6d60eda2aa6d0bf59189a79647ca8e35600a141`                                                                                        | Exit 0; reviewed source pin.                                                                                                       |
 | `vp test run src/components/ActivityRow.test.ts src/components/TurnWork.test.ts`                                                                                          | Exit 0; 37 passed.                                                                                                                 |
 | `vp test run src/components/ActivityRow.test.ts src/components/TurnWork.test.ts src/components/ChatTranscript.test.ts src/features/chat/components/AssistantTurn.test.ts` | Exit 0; 192 passed after updating additional stale expectations.                                                                   |
 | `npm test`                                                                                                                                                                | Final exit 0; 61 files, 2,122 tests passed, no skips; 133.96 seconds.                                                              |
@@ -79,7 +82,7 @@ npm run test:integration -- tests/workflows/attachment-context.spec.ts --grep 'u
 ```
 
 The first took 25.3 seconds; the second took 21.6 seconds. Both verified Hermes
-revision `caafe5389ae585ef77387a962aee05b1bcf17029` and built fixture image
+revision `a6d60eda2aa6d0bf59189a79647ca8e35600a141` and built fixture image
 `sha256:75e2a0e6dc4dbb1443e2f6ca0d97a06fd8a56091076776157661396680f2174d`.
 The image was explicitly built from the changed source before these runs.
 Containers and fixture state remain running for inspection.

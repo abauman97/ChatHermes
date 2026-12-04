@@ -18,6 +18,7 @@ Historical references to automatic expansion of active disclosures describe a su
 
 Reports record what was tested and the limits of that evidence. Older protocol descriptions can be superseded by the [current native contract](../developer/api-contract.md). Ignored local screenshots may not be available; such paths are retained as text rather than broken links.
 
+- [2026-12-04-hermes-v0236](verification/2026-12-04-hermes-v0236.md)
 - [2026-11-14-issue-258-inline-artifacts](verification/2026-11-14-issue-258-inline-artifacts.md)
 - [2026-11-09-simple-new-chat-main-port](verification/2026-11-09-simple-new-chat-main-port.md)
 - [2026-11-09-issue252-review](verification/2026-11-09-issue252-review.md)

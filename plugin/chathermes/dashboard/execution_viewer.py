@@ -9,7 +9,7 @@ import asyncio
 import json
 import os
 
-PIN = "caafe5389ae585ef77387a962aee05b1bcf17029"
+PIN = "a6d60eda2aa6d0bf59189a79647ca8e35600a141"
 
 
 def transcript(profile, stored):

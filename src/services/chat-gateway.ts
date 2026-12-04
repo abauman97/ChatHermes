@@ -1,7 +1,7 @@
 // Read-only native support probe. It never dispatches a prompt.
 // Tickets are ephemeral and only sent in the host's supported subprotocol.
 export interface ChatCapabilities {
-  protocol: "hermes.native.caafe538";
+  protocol: "hermes.native.a6d60eda";
   reviewed_source: string;
   mode: "native-gateway";
   admission: true;
@@ -18,8 +18,8 @@ export function chatCapabilities(value: unknown): ChatCapabilities {
   if (
     !v ||
     typeof v !== "object" ||
-    v.protocol !== "hermes.native.caafe538" ||
-    v.reviewed_source !== "caafe5389ae585ef77387a962aee05b1bcf17029" ||
+    v.protocol !== "hermes.native.a6d60eda" ||
+    v.reviewed_source !== "a6d60eda2aa6d0bf59189a79647ca8e35600a141" ||
     v.mode !== "native-gateway" ||
     v.admission !== true ||
     !Array.isArray(v.operations) ||

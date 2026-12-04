@@ -1,7 +1,7 @@
 """Run in an isolated Hermes runtime, with /opt/plugins-src/chathermes copied in.
 
 Uses Hermes's real plugin dependency and profile scopes; no personal state or LLM.
-Reviewed contract: caafe5389ae585ef77387a962aee05b1bcf17029.
+Reviewed contract: a6d60eda2aa6d0bf59189a79647ca8e35600a141.
 """
 
 import importlib.util

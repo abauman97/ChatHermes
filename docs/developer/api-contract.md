@@ -1,6 +1,6 @@
 # Hermes session API contract
 
-The [Hermes API server source](https://github.com/NousResearch/hermes-agent/blob/caafe5389ae585ef77387a962aee05b1bcf17029/gateway/platforms/api_server.py) defines these authenticated routes. ChatHermes calls same-origin dashboard plugin routes. The Python proxy selects the Hermes profile and adds the gateway bearer key on the server.
+The [Hermes API server source](https://github.com/NousResearch/hermes-agent/blob/a6d60eda2aa6d0bf59189a79647ca8e35600a141/gateway/platforms/api_server.py) defines these authenticated routes. ChatHermes calls same-origin dashboard plugin routes. The Python proxy selects the Hermes profile and adds the gateway bearer key on the server.
 
 | Operation    | Hermes route                                                                          | Request            | Expected response                                                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -129,15 +129,15 @@ lifecycle, not support for canonical or remote authority-owned sessions.
 
 ### Supported chat wire
 
-ChatHermes targets Hermes release v0.23.3, source
-`caafe5389ae585ef77387a962aee05b1bcf17029`. There is one wire contract:
+ChatHermes targets Hermes release v0.23.6, source
+`a6d60eda2aa6d0bf59189a79647ca8e35600a141`. There is one wire contract:
 the dashboard's authenticated same-origin `/api/ws`, JSON-RPC 2.0, using
 `hermes-gateway-v1` and a single-use `hermes-gateway-ticket.*` subprotocol.
 Every session operation includes its profile. Revision/generation authority
 snapshots are rejected; there is no translation or alternate transport.
 The plugin registers no WebSocket route.
 
-`GET /chat/capabilities` reports `hermes.native.caafe538`, `native-gateway`,
+`GET /chat/capabilities` reports `hermes.native.a6d60eda`, `native-gateway`,
 and the reviewed source pin. The browser checks this contract before enabling
 sending and probes the native gateway without admitting a prompt.
 These fields describe the plugin's reviewed wire contract, not the running
@@ -303,7 +303,7 @@ contract. Existing job, run, profile and symlink checks apply before extraction.
 
 ## Test environment
 
-The Compose environment extends the digest-pinned official Hermes v0.23.3 release with an anonymous volume and deterministic inference from stock MockServer. Real-provider credentials from the root `.env` are explicit opt-in only. The reviewed native contract is the pin above. See the [test environment guide](../../tests/docker/README.md) for launch and cleanup commands.
+The Compose environment extends the digest-pinned official Hermes v0.23.6 release with an anonymous volume and deterministic inference from stock MockServer. Real-provider credentials from the root `.env` are explicit opt-in only. The reviewed native contract is the pin above. See the [test environment guide](../../tests/docker/README.md) for launch and cleanup commands.
 
 ## Project metadata and draft history
 
@@ -608,9 +608,9 @@ availability check.
 `src/features/kanban/` calls the existing authenticated, same-origin
 `/api/plugins/kanban/` API directly; it does not use the chat gateway, add Python
 routes, or persist task data. The contract was reviewed against Hermes
-`caafe5389ae585ef77387a962aee05b1bcf17029` and the upstream Desktop Kanban
-[`api.ts`](https://github.com/NousResearch/hermes-agent/blob/caafe5389ae585ef77387a962aee05b1bcf17029/apps/desktop/src/plugins/kanban/api.ts),
-[`types.ts`](https://github.com/NousResearch/hermes-agent/blob/caafe5389ae585ef77387a962aee05b1bcf17029/apps/desktop/src/plugins/kanban/types.ts),
+`a6d60eda2aa6d0bf59189a79647ca8e35600a141` and the upstream Desktop Kanban
+[`api.ts`](https://github.com/NousResearch/hermes-agent/blob/a6d60eda2aa6d0bf59189a79647ca8e35600a141/apps/desktop/src/plugins/kanban/api.ts),
+[`types.ts`](https://github.com/NousResearch/hermes-agent/blob/a6d60eda2aa6d0bf59189a79647ca8e35600a141/apps/desktop/src/plugins/kanban/types.ts),
 `board.tsx` and `drawer.tsx`.
 
 The global browser preference `chathermes.kanban-viewer` defaults false. A valid

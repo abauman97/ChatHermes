@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { chatCapabilities, probeChatGateway } from "./chat-gateway";
 const contract = {
-  protocol: "hermes.native.caafe538",
+  protocol: "hermes.native.a6d60eda",
   mode: "native-gateway",
   admission: true,
-  reviewed_source: "caafe5389ae585ef77387a962aee05b1bcf17029",
+  reviewed_source: "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
   operations: ["gateway.ping"],
   blockers: ["snapshot_replay_boundary"],
   guarantees: {
