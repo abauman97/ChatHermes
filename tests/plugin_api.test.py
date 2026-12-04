@@ -2732,7 +2732,7 @@ async def test_native_contract_is_pinned_read_only_and_has_no_plugin_websocket(a
         response = await client.get("/api/plugins/chathermes/chat/capabilities")
     assert response.status_code == 200
     body = response.json()
-    assert body["protocol"] == "hermes.native.caafe538"
+    assert body["protocol"] == "hermes.native.a6d60eda"
     assert body["reviewed_source"] == plugin._execution_viewer.PIN
     assert body["mode"] == "native-gateway"
     assert body["admission"] is True

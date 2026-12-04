@@ -1,10 +1,13 @@
 # Issue #262: final validation on updated main
 
+> Pin references were updated during the December 4 compatibility update. The
+> historical command results below do not verify the newly referenced release.
+
 Worktree: `/opt/data/projects/ChatHermes-issue-262`.
 Incoming branch: `maintenance/issue-262-v0233` at
 `c1e37b5a3f11d4e7f4df03df058b78691d69166a`.
 Reconciled base: `532a5df6348456dfdec4a4fedd6816202a857901`.
-Hermes source: `caafe5389ae585ef77387a962aee05b1bcf17029` (v0.23.3).
+Hermes source: `a6d60eda2aa6d0bf59189a79647ca8e35600a141` (v0.23.6).
 
 This continuation preserves the existing compatibility migration and recovery
 fixes. The preceding [migration record](2026-11-21-issue262-v0233.md) contains

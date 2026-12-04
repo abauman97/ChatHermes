@@ -1,5 +1,5 @@
-# Hermes v0.23.3; immutable multi-platform image, verified against the source pin.
-FROM nousresearch/hermes-agent:v0.23.3@sha256:3e9fe4c6ef36490f43aa0d0d80f9df64e9c92a576eee3042f1a97c8813c05355
+# Hermes v0.23.6; immutable multi-platform image, verified against the source pin.
+FROM nousresearch/hermes-agent:v0.23.6@sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b
 USER root
 
 COPY tests/docker/hermes-pin.json tests/docker/verify-hermes.py /opt/chathermes/

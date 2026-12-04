@@ -1,4 +1,4 @@
-"""Regression coverage for duplicate profile plugin dependency workspace members."""
+"""Regression coverage for shared and distinct profile plugin dependency metadata."""
 
 import shutil
 import subprocess
@@ -6,8 +6,11 @@ import sys
 import tomllib
 from pathlib import Path
 
+import pytest
 
-def test_profile_copies_get_unique_metadata_only_workspace_members(tmp_path):
+
+@pytest.mark.parametrize("same_metadata", [True, False])
+def test_profile_copies_share_only_identical_metadata_members(tmp_path, same_metadata):
     import pm.workspace
 
     runtime = Path(pm.workspace.__file__).resolve().parents[1]
@@ -16,6 +19,10 @@ def test_profile_copies_get_unique_metadata_only_workspace_members(tmp_path):
     developer = tmp_path / "profiles" / "developer" / "plugins" / "chathermes"
     shutil.copytree(source, default, ignore=shutil.ignore_patterns("dist", "__pycache__"))
     shutil.copytree(source, developer, ignore=shutil.ignore_patterns("dist", "__pycache__"))
+
+    if not same_metadata:
+        metadata = developer / "pyproject.toml"
+        metadata.write_text(metadata.read_text().replace('version = "1.0.0"', 'version = "1.0.1"'))
 
     script = r"""
 import pathlib, sys
@@ -36,8 +43,9 @@ _generate_pyproject(profiles, root / "workspace", source=pathlib.Path(sys.argv[2
         tomllib.loads(path.read_text())["project"]
         for path in sorted((tmp_path / "workspace" / "plugin-sources").glob("*/pyproject.toml"))
     ]
-    assert len(projects) == 2
-    assert len({project["name"] for project in projects}) == 2
+    expected_members = 1 if same_metadata else 2
+    assert len(projects) == expected_members
+    assert len({project["name"] for project in projects}) == expected_members
     assert all(
         project["dependencies"]
         == tomllib.loads((source / "pyproject.toml").read_text())["project"]["dependencies"]

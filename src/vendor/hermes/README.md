@@ -2,12 +2,14 @@
 
 Wire types, events and `JsonRpcRequestChannel` come from
 NousResearch/hermes-agent, `apps/shared/src`, MIT (see LICENSE).
-The reviewed native runtime is release v0.23.3 at
-`caafe5389ae585ef77387a962aee05b1bcf17029`.
+The reviewed native runtime is release v0.23.6 at
+`a6d60eda2aa6d0bf59189a79647ca8e35600a141`.
 
-`gateway-contract.generated.ts` is copied from that release and formatted with
-Vite+. The event and request-channel adapters retain ChatHermes's native-only
-surface; Desktop canonical authority events and local onboarding are excluded.
+`gateway-contract.generated.ts` and `gateway-events.ts` are copied from that
+release and formatted with Vite+. These shared type declarations include Desktop
+canonical events; copying them does not enable those client behaviors. The
+request-channel adapter retains ChatHermes's native-only surface and excludes
+local onboarding.
 
 ChatHermes connects directly to authenticated same-origin `/api/ws` with explicit
 profile routing. It accepts one native contract and rejects incompatible

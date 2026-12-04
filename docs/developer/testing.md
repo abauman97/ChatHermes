@@ -95,8 +95,8 @@ The authoritative setup, rebuild, preparation, remote Docker, Android, failure i
 
 Build explicitly with `npm run test:env:build`; run `npm run test:integration` for desktop/mobile workflows or `npm run test:integration:android` on a KVM-capable daemon. Tests do not rebuild implicitly. Failures retain containers and state for inspection. Isolate concurrent work with distinct Compose project names and published ports.
 
-The reviewed release is Hermes v0.23.3, commit
-`caafe5389ae585ef77387a962aee05b1bcf17029`. The Docker fixture pins the
+The reviewed release is Hermes v0.23.6, commit
+`a6d60eda2aa6d0bf59189a79647ca8e35600a141`. The Docker fixture pins the
 official image by digest and verifies its install stamp at build and integration
 startup; local tests use the same commit in `.hermes-source`. Follow the
 [weekly compatibility procedure](../../tests/docker/README.md#first-run-and-explicit-rebuild)
@@ -107,7 +107,7 @@ preserves the original blocked attempts. The [independent issue #252 review](../
 records clean ChatHermes baseline reproductions, workflow corrections, and subsequent
 gate results. A pin update alone is not a claim that every workflow passes.
 The [issue #262 migration record](../internal/verification/2026-11-21-issue262-v0233.md)
-records the v0.23.3 repository migration, independent baseline investigations,
+records an earlier repository migration, independent baseline investigations,
 validation commands and remaining coverage limits.
 
 For UI changes, inspect screenshots of the actual dashboard plugin at desktop and mobile sizes and check focus, scrolling, attachments, selects, and disclosure transitions before committing. Documentation-only changes do not need visual testing. Legacy visual suites remain available as documented in the environment guide.

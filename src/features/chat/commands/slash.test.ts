@@ -40,6 +40,18 @@ describe("reviewed slash boundary", () => {
     expect(commandMethod(catalog, "new-dynamic-bundle")).toBe("command.dispatch");
     expect(limitation(catalog, "work")).toBe("");
   });
+  it("follows the reviewed release's added and retired worker commands", () => {
+    const names = ["billing", "pause", "codex-runtime", "egress", "heartbeat", "subgoal", "topup"];
+    const reviewedCatalog = {
+      commands: Object.fromEntries(names.map((name) => [`/${name}`, {}])),
+    };
+    for (const name of ["billing", "pause"]) {
+      expect(limitation(reviewedCatalog, name)).toBe("");
+      expect(commandMethod(reviewedCatalog, name)).toBe("slash.exec");
+    }
+    for (const name of names.slice(2))
+      expect(limitation(reviewedCatalog, name)).toContain("does not support");
+  });
   it("does not treat an empty directive as a successful agent prompt", () => {
     expect(() => promptDirective({ type: "skill", message: "" })).toThrow("empty command prompt");
     expect(promptDirective({ type: "send", message: "Resolved native prompt" })).toBe(

@@ -9,9 +9,9 @@ test("native gate exposes one pinned contract and rejects unknown wire operation
   await signIn(page);
   const response = await page.request.get("/api/plugins/chathermes/chat/capabilities");
   expect(await response.json()).toMatchObject({
-    protocol: "hermes.native.caafe538",
+    protocol: "hermes.native.a6d60eda",
     mode: "native-gateway",
-    reviewed_source: "caafe5389ae585ef77387a962aee05b1bcf17029",
+    reviewed_source: "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
     guarantees: {
       offline_turn_lease: true,
       crash_safe_idempotency: false,

@@ -1,7 +1,7 @@
 [project]
 name = "chathermes-dashboard-dependencies"
-# Hermes copies buildable plugin projects into a per-profile dependency workspace.
-# Keep this metadata-only so the manager can safely uniquify each copy.
+# Hermes copies buildable plugin projects into its dependency workspace.
+# Keep this metadata-only so identical profile copies can share one member.
 version = "1.0.0"
 description = "Runtime dependencies for the Hermes ChatHermes dashboard plugin"
 requires-python = ">=3.11"

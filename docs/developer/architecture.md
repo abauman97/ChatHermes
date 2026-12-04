@@ -264,8 +264,8 @@ changes refresh the tree and selected hierarchy. No separate Project database,
 frontend path classifier, or active Project mutation exists. Project management
 and session moves remain in Desktop/CLI for this initial workflow.
 
-The shared wire types target Hermes v0.23.3 at
-`caafe5389ae585ef77387a962aee05b1bcf17029`. Workspace
+The shared wire types target Hermes v0.23.6 at
+`a6d60eda2aa6d0bf59189a79647ca8e35600a141`. Workspace
 creation sends `cwd_explicit: true` under the pinned native contract. Unsupported
 native creation fails closed; it is never retried after an ambiguous outcome. See the
 [source audit](../internal/plans/2026-10-01-projects.md),
